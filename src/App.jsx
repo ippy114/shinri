@@ -1,5 +1,7 @@
 import { useState, useCallback } from "react";
 
+const QR_SIZE = 140;
+
 const SWITCHES = [1, 2, 4, 8, 16, 32, 64];
 
 export default function PokayokeSwitchCalculator() {
@@ -7,6 +9,7 @@ export default function PokayokeSwitchCalculator() {
     1: false, 2: false, 4: false, 8: false, 16: false, 32: false, 64: false,
   });
   const [numberInput, setNumberInput] = useState("");
+  const [showQR, setShowQR] = useState(false);
 
   const currentNumber = SWITCHES.reduce(
     (sum, v) => sum + (switches[v] ? v : 0), 0
@@ -185,6 +188,40 @@ export default function PokayokeSwitchCalculator() {
               </div>
             </div>
           </div>
+        </div>
+        {/* QR Code Section — bottom */}
+        <div style={styles.qrSection}>
+          <button
+            onClick={() => setShowQR((prev) => !prev)}
+            style={styles.qrToggleBtn}
+            aria-label="QRコード"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <rect x="1" y="1" width="7" height="7" rx="1" stroke="#94a3b8" strokeWidth="1.5" fill="none"/>
+              <rect x="3" y="3" width="3" height="3" fill="#94a3b8"/>
+              <rect x="12" y="1" width="7" height="7" rx="1" stroke="#94a3b8" strokeWidth="1.5" fill="none"/>
+              <rect x="14" y="3" width="3" height="3" fill="#94a3b8"/>
+              <rect x="1" y="12" width="7" height="7" rx="1" stroke="#94a3b8" strokeWidth="1.5" fill="none"/>
+              <rect x="3" y="14" width="3" height="3" fill="#94a3b8"/>
+              <rect x="12" y="12" width="2" height="2" fill="#94a3b8"/>
+              <rect x="16" y="12" width="2" height="2" fill="#94a3b8"/>
+              <rect x="12" y="16" width="2" height="2" fill="#94a3b8"/>
+              <rect x="16" y="16" width="2" height="2" fill="#94a3b8"/>
+              <rect x="14" y="14" width="2" height="2" fill="#94a3b8"/>
+            </svg>
+          </button>
+          {showQR && (
+            <div style={styles.qrContent}>
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=${QR_SIZE}x${QR_SIZE}&data=${encodeURIComponent(window.location.href)}`}
+                alt="QR Code"
+                width={QR_SIZE}
+                height={QR_SIZE}
+                style={styles.qrImage}
+              />
+              <div style={styles.qrHint}>スキャンしてアクセス</div>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -454,5 +491,42 @@ const styles = {
   tenkeyDel: {
     color: "#94a3b8",
     fontSize: 20,
+  },
+
+  /* QR Code */
+  qrSection: {
+    textAlign: "center",
+    marginBottom: 8,
+  },
+  qrToggleBtn: {
+    width: 40,
+    height: 40,
+    fontSize: 20,
+    lineHeight: 1,
+    color: "#e2e8f0",
+    background: "#1e293b",
+    border: "1px solid #334155",
+    borderRadius: "50%",
+    cursor: "pointer",
+    padding: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  qrContent: {
+    marginTop: 12,
+    display: "inline-flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: 8,
+  },
+  qrImage: {
+    borderRadius: 6,
+    background: "#ffffff",
+    padding: 6,
+  },
+  qrHint: {
+    fontSize: 11,
+    color: "#64748b",
   },
 };
