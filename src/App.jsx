@@ -189,10 +189,10 @@ export default function PokayokeSwitchCalculator() {
             </div>
           </div>
         </div>
-        {/* QR Code Section — bottom */}
+        {/* QR Button — bottom */}
         <div style={styles.qrSection}>
           <button
-            onClick={() => setShowQR((prev) => !prev)}
+            onClick={() => setShowQR(true)}
             style={styles.qrToggleBtn}
             aria-label="QRコード"
           >
@@ -210,8 +210,16 @@ export default function PokayokeSwitchCalculator() {
               <rect x="14" y="14" width="2" height="2" fill="#94a3b8"/>
             </svg>
           </button>
-          {showQR && (
-            <div style={styles.qrContent}>
+        </div>
+
+        {/* QR Modal */}
+        {showQR && (
+          <div style={styles.modalOverlay} onClick={() => setShowQR(false)}>
+            <div style={styles.modalBox} onClick={(e) => e.stopPropagation()}>
+              <button
+                onClick={() => setShowQR(false)}
+                style={styles.modalClose}
+              >✕</button>
               <img
                 src={`https://api.qrserver.com/v1/create-qr-code/?size=${QR_SIZE}x${QR_SIZE}&data=${encodeURIComponent(window.location.href)}`}
                 alt="QR Code"
@@ -221,8 +229,8 @@ export default function PokayokeSwitchCalculator() {
               />
               <div style={styles.qrHint}>スキャンしてアクセス</div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -513,20 +521,48 @@ const styles = {
     alignItems: "center",
     justifyContent: "center",
   },
-  qrContent: {
-    marginTop: 12,
-    display: "inline-flex",
+  modalOverlay: {
+    position: "fixed",
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    background: "rgba(0,0,0,0.7)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1000,
+  },
+  modalBox: {
+    background: "#1e293b",
+    borderRadius: 16,
+    border: "1px solid #334155",
+    padding: "32px 28px 24px",
+    display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 8,
+    gap: 12,
+    position: "relative",
+  },
+  modalClose: {
+    position: "absolute",
+    top: 8,
+    right: 12,
+    background: "none",
+    border: "none",
+    color: "#64748b",
+    fontSize: 18,
+    cursor: "pointer",
+    padding: 4,
+    lineHeight: 1,
   },
   qrImage: {
-    borderRadius: 6,
+    borderRadius: 8,
     background: "#ffffff",
-    padding: 6,
+    padding: 8,
   },
   qrHint: {
-    fontSize: 11,
-    color: "#64748b",
+    fontSize: 12,
+    color: "#94a3b8",
   },
 };
