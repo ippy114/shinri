@@ -72,7 +72,7 @@ export default function PokayokeSwitchCalculator() {
         <div style={styles.header}>
           <div style={styles.headerAccent} />
           <div style={styles.headerContent}>
-            <h1 style={styles.title}>ポカヨケ スイッチ設定ィィィイイ韋‼</h1>
+            <h1 style={styles.title}>ポカヨケ スイッチ設定ィィイ韋‼</h1>
           </div>
         </div>
 
@@ -227,7 +227,6 @@ export default function PokayokeSwitchCalculator() {
                 height={QR_SIZE}
                 style={styles.qrImage}
               />
-              <div style={styles.qrHint}>スキャンしてアクセス</div>
             </div>
           </div>
         )}
