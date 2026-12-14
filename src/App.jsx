@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 
-const QR_SIZE = 140;
+const QR_SIZE = 220;
 
 const SWITCHES = [1, 2, 4, 8, 16, 32, 64];
 
@@ -535,9 +535,9 @@ const styles = {
   },
   modalBox: {
     background: "#1e293b",
-    borderRadius: 16,
+    borderRadius: 20,
     border: "1px solid #334155",
-    padding: "32px 28px 24px",
+    padding: "48px 40px 36px",
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
@@ -562,7 +562,8 @@ const styles = {
     padding: 8,
   },
   qrHint: {
-    fontSize: 12,
+    fontSize: 14,
     color: "#94a3b8",
+    fontWeight: 600,
   },
 };
